@@ -1,0 +1,94 @@
+-- 1️⃣ Criar o banco e selecionar
+CREATE DATABASE aryelle;
+USE aryelle;
+
+-- 2️⃣ Criar a tabela ALUNO
+CREATE TABLE aluno (
+    cod INT AUTO_INCREMENT PRIMARY KEY,
+    nome VARCHAR(70) NOT NULL,
+    data_de_nascimento DATE,
+    idade INT,
+    email VARCHAR(100),
+    sexo CHAR(1)
+);
+
+-- 3️⃣ Criar a tabela DISCIPLINA
+CREATE TABLE disciplina (
+    cod INT AUTO_INCREMENT PRIMARY KEY,
+    nome VARCHAR(70) NOT NULL,
+    carga_horaria INT
+);
+
+-- 4️⃣ Criar a tabela FONES_ALUNO
+CREATE TABLE fones_aluno (
+    codAluno INT,
+    fone VARCHAR(20),
+    PRIMARY KEY (codAluno, fone),
+    FOREIGN KEY (codAluno) REFERENCES aluno(cod)
+);
+
+-- 5️⃣ Criar a tabela ALUNO_CURSA_DISCIPLINA
+CREATE TABLE aluno_cursa_disciplina (
+    codAluno INT,
+    codDisciplina INT,
+    media DECIMAL(4,2),
+    PRIMARY KEY (codAluno, codDisciplina),
+    FOREIGN KEY (codAluno) REFERENCES aluno(cod),
+    FOREIGN KEY (codDisciplina) REFERENCES disciplina(cod)
+);
+
+-- ===============================================
+-- INSERINDO DADOS
+-- ===============================================
+
+-- 6️⃣ Inserir alunos
+INSERT INTO aluno (nome, data_de_nascimento, idade, email, sexo)
+VALUES
+('Maria Silva', '2002-05-10', 23, 'maria@gmail.com', 'F'),
+('João Souza', '2000-09-20', 25, 'joao@gmail.com', 'M'),
+('Ana Costa', '2001-12-01', 24, 'ana@gmail.com', 'F');
+
+-- 7️⃣ Inserir disciplinas
+INSERT INTO disciplina (nome, carga_horaria)
+VALUES
+('Banco de Dados', 80),
+('Programação Web', 100),
+('Lógica de Programação', 60);
+
+-- 8️⃣ Inserir telefones
+INSERT INTO fones_aluno (codAluno, fone)
+VALUES
+(1, '81988887777'),
+(1, '81999998888'),
+(2, '81977776666'),
+(3, '81955554444');
+
+-- 9️⃣ Inserir relação aluno x disciplina
+INSERT INTO aluno_cursa_disciplina (codAluno, codDisciplina, media)
+VALUES
+(1, 1, 9.5),
+(1, 2, 8.0),
+(2, 1, 7.5),
+(2, 3, 6.0),
+(3, 2, 9.0);
+
+-- ===============================================
+-- CONSULTAS
+-- ===============================================
+
+-- 🔍 Mostrar todas as tabelas
+SHOW TABLES;
+
+-- 🔍 Ver dados de cada tabela
+SELECT * FROM aluno;
+SELECT * FROM disciplina;
+SELECT * FROM fones_aluno;
+SELECT * FROM aluno_cursa_disciplina;
+
+SELECT 
+    a.nome AS Aluno,
+    d.nome AS Disciplina,
+    acd.media AS Média
+FROM aluno a
+JOIN aluno_cursa_disciplina acd ON a.cod = acd.codAluno
+JOIN disciplina d ON d.cod = acd.codDisciplina;
